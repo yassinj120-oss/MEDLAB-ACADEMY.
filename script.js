@@ -1,386 +1,923 @@
-
 /* =========================================
    MEDLAB ACADEMY
-   MAIN DASHBOARD JAVASCRIPT
+   MAIN JAVASCRIPT
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
+
+    const loginPage = document.getElementById("loginPage");
+    const dashboardPage = document.getElementById("dashboardPage");
+
+    const loginForm = document.getElementById("loginForm");
+    const studentNameInput = document.getElementById("studentName");
+    const passwordInput = document.getElementById("password");
+
+    const togglePassword = document.getElementById("togglePassword");
+    const forgotPassword = document.getElementById("forgotPassword");
+    const createAccount = document.getElementById("createAccount");
+
+    const loginMessage = document.getElementById("loginMessage");
+
+    const profileName = document.getElementById("profileName");
 
     const sidebar = document.getElementById("sidebar");
-    const menuToggle = document.getElementById("menuToggle");
-    const toast = document.getElementById("toast");
-    const globalSearch = document.getElementById("globalSearch");
-    const themeBtn = document.getElementById("themeBtn");
-    const languageBtn = document.getElementById("languageBtn");
-    const notificationBtn = document.getElementById("notificationBtn");
+    const sidebarToggle = document.getElementById("sidebarToggle");
 
+    const homeSection = document.getElementById("homeSection");
+    const otherSection = document.getElementById("otherSection");
 
-    /* =====================================
-       TOAST MESSAGE
-    ===================================== */
+    const sectionTitle = document.getElementById("sectionTitle");
+    const sectionDescription = document.getElementById("sectionDescription");
+    const sectionContent = document.getElementById("sectionContent");
 
-    let toastTimer;
+    const backHomeButton = document.getElementById("backHomeButton");
 
-    function showToast(message) {
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalContent = document.getElementById("modalContent");
+    const modalClose = document.getElementById("modalClose");
 
-        toast.textContent = message;
-        toast.classList.add("show");
+    /* =========================================
+       DEMO LOGIN
+    ========================================= */
 
-        clearTimeout(toastTimer);
+    loginForm.addEventListener("submit", function (event) {
 
-        toastTimer = setTimeout(function () {
-            toast.classList.remove("show");
-        }, 3000);
+        event.preventDefault();
 
-    }
+        const name = studentNameInput.value.trim();
+        const password = passwordInput.value.trim();
 
+        if (!name || !password) {
 
-    /* =====================================
-       SIDEBAR
-    ===================================== */
-
-    menuToggle.addEventListener("click", function () {
-
-        sidebar.classList.toggle("open");
-
-    });
-
-
-    document.addEventListener("click", function (event) {
-
-        if (
-            window.innerWidth <= 850 &&
-            sidebar.classList.contains("open") &&
-            !sidebar.contains(event.target) &&
-            !menuToggle.contains(event.target)
-        ) {
-
-            sidebar.classList.remove("open");
-
-        }
-
-    });
-
-
-    /* =====================================
-       PAGE NAVIGATION
-    ===================================== */
-
-    const menuItems = document.querySelectorAll(".menu-item");
-
-    function openPage(pageName, pageTitle) {
-
-        menuItems.forEach(function (item) {
-            item.classList.remove("active");
-        });
-
-        const matchingMenu = document.querySelector(
-            '.menu-item[data-page="' + pageName + '"]'
-        );
-
-        if (matchingMenu) {
-            matchingMenu.classList.add("active");
-        }
-
-        if (pageTitle) {
-            showToast("تم اختيار: " + pageTitle);
-        } else {
-            showToast("تم فتح القسم");
-        }
-
-        if (window.innerWidth <= 850) {
-            sidebar.classList.remove("open");
-        }
-
-    }
-
-
-    menuItems.forEach(function (item) {
-
-        item.addEventListener("click", function () {
-
-            const page = item.dataset.page;
-            const title = item.querySelector("span:last-child").textContent;
-
-            openPage(page, title);
-
-        });
-
-    });
-
-
-    /* =====================================
-       ALL NAVIGATION BUTTONS
-    ===================================== */
-
-    const pageButtons = document.querySelectorAll("[data-page]");
-
-    pageButtons.forEach(function (button) {
-
-        if (button.classList.contains("menu-item")) {
-            return;
-        }
-
-        button.addEventListener("click", function () {
-
-            const page = button.dataset.page;
-
-            const title =
-                button.querySelector("strong")?.textContent ||
-                button.textContent.trim();
-
-            openPage(page, title);
-
-        });
-
-    });
-
-
-    /* =====================================
-       SPECIALTY CARDS
-    ===================================== */
-
-    const specialtyCards = document.querySelectorAll("[data-specialty]");
-
-    specialtyCards.forEach(function (card) {
-
-        card.addEventListener("click", function () {
-
-            const specialty = card.dataset.specialty;
-
-            const specialtyName =
-                card.querySelector("strong").textContent;
-
-            showToast(
-                "سيتم فتح قسم " +
-                specialtyName +
-                " — " +
-                specialty.toUpperCase()
+            showLoginMessage(
+                "يرجى إدخال اسم الطالب ورمز الدخول",
+                "error"
             );
 
-        });
-
-    });
-
-
-    /* =====================================
-       LIBRARY CARDS
-    ===================================== */
-
-    const libraryCards = document.querySelectorAll("[data-library]");
-
-    libraryCards.forEach(function (card) {
-
-        card.addEventListener("click", function () {
-
-            const libraryName =
-                card.querySelector("strong").textContent;
-
-            showToast("فتح " + libraryName);
-
-        });
-
-    });
-
-
-    /* =====================================
-       SEARCH
-    ===================================== */
-
-    globalSearch.addEventListener("input", function () {
-
-        const searchText =
-            globalSearch.value.trim().toLowerCase();
-
-        if (!searchText) {
-
-            document.querySelectorAll(
-                ".specialty-card, .library-card, .quick-card, .interactive-card"
-            ).forEach(function (card) {
-
-                card.style.display = "";
-
-            });
-
             return;
-
         }
 
+        showLoginMessage("جاري تسجيل الدخول...", "info");
 
-        const searchableCards = document.querySelectorAll(
-            ".specialty-card, .library-card, .quick-card, .interactive-card"
-        );
+        setTimeout(() => {
 
-        let resultsCount = 0;
+            profileName.textContent = name;
 
-        searchableCards.forEach(function (card) {
+            if (document.getElementById("rememberMe").checked) {
 
-            const cardText =
-                card.textContent.toLowerCase();
-
-            if (cardText.includes(searchText)) {
-
-                card.style.display = "";
-                resultsCount++;
+                localStorage.setItem("medlabStudentName", name);
 
             } else {
 
-                card.style.display = "none";
+                localStorage.removeItem("medlabStudentName");
+
+            }
+
+            loginPage.classList.add("hidden");
+            dashboardPage.classList.remove("hidden");
+
+            document.body.classList.add("dashboard-active");
+
+            showLoginMessage("", "");
+
+        }, 500);
+
+    });
+
+
+    /* =========================================
+       LOGIN MESSAGE
+    ========================================= */
+
+    function showLoginMessage(message, type) {
+
+        loginMessage.textContent = message;
+
+        loginMessage.className = "login-message";
+
+        if (type) {
+
+            loginMessage.classList.add(type);
+
+        }
+
+    }
+
+
+    /* =========================================
+       REMEMBER STUDENT
+    ========================================= */
+
+    const savedName = localStorage.getItem("medlabStudentName");
+
+    if (savedName) {
+
+        studentNameInput.value = savedName;
+
+        profileName.textContent = savedName;
+
+    }
+
+
+    /* =========================================
+       PASSWORD VISIBILITY
+    ========================================= */
+
+    togglePassword.addEventListener("click", () => {
+
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+
+        togglePassword.innerHTML = isPassword
+            ? '<i class="fa-solid fa-eye-slash"></i>'
+            : '<i class="fa-solid fa-eye"></i>';
+
+    });
+
+
+    /* =========================================
+       FORGOT PASSWORD
+    ========================================= */
+
+    forgotPassword.addEventListener("click", () => {
+
+        showModal(`
+            <div class="modal-icon">
+                <i class="fa-solid fa-key"></i>
+            </div>
+
+            <h2>استعادة رمز الدخول</h2>
+
+            <p>
+                إذا نسيت رمز الدخول، يرجى التواصل مع إدارة الأكاديمية
+                لإعادة تعيين بيانات حسابك.
+            </p>
+
+            <button class="modal-primary" id="modalOkay">
+                فهمت
+            </button>
+        `);
+
+    });
+
+
+    /* =========================================
+       CREATE ACCOUNT
+    ========================================= */
+
+    createAccount.addEventListener("click", () => {
+
+        showModal(`
+            <div class="modal-icon">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+
+            <h2>إنشاء حساب جديد</h2>
+
+            <p>
+                سيتم إضافة نظام التسجيل الحقيقي لاحقاً.
+                حالياً يمكن الدخول باستخدام اسم الطالب
+                وأي رمز دخول تجريبي.
+            </p>
+
+            <button class="modal-primary" id="modalOkay">
+                متابعة
+            </button>
+        `);
+
+    });
+
+
+    /* =========================================
+       SIDEBAR
+    ========================================= */
+
+    sidebarToggle.addEventListener("click", () => {
+
+        sidebar.classList.toggle("sidebar-collapsed");
+
+    });
+
+
+    /* =========================================
+       SECTION DATA
+    ========================================= */
+
+    const sectionData = {
+
+        home: {
+            title: "الصفحة الرئيسية",
+            description: "لوحة التحكم الرئيسية للأكاديمية",
+            items: []
+        },
+
+        learning: {
+            title: "المسار التعليمي",
+            description: "ابدأ مسارك العلمي خطوة بخطوة",
+            items: [
+                {
+                    icon: "fa-book-open",
+                    title: "التعلم النظري",
+                    description: "المحاضرات والمواد العلمية"
+                },
+                {
+                    icon: "fa-flask",
+                    title: "التدريب العملي",
+                    description: "التطبيق العملي داخل المختبر"
+                },
+                {
+                    icon: "fa-clipboard-check",
+                    title: "التقييم",
+                    description: "اختبارات تقييم المعرفة"
+                }
+            ]
+        },
+
+        specialties: {
+            title: "التخصصات المختبرية",
+            description: "استكشف أقسام علوم المختبرات الطبية",
+            items: [
+                "Hematology",
+                "Clinical Chemistry",
+                "Microbiology",
+                "Immunology",
+                "Molecular Biology",
+                "Clinical Microscopy",
+                "Blood Bank",
+                "Histopathology",
+                "Parasitology",
+                "Coagulation",
+                "Virology",
+                "Bacteriology",
+                "Genetics",
+                "Mycology",
+                "Quality Control",
+                "Lab Management"
+            ]
+        },
+
+        lessons: {
+            title: "الدروس والمحاضرات",
+            description: "المحتوى العلمي والمحاضرات التعليمية",
+            items: [
+                {
+                    icon: "fa-video",
+                    title: "محاضرات الفيديو",
+                    description: "محاضرات مرئية"
+                },
+                {
+                    icon: "fa-file-pdf",
+                    title: "المحاضرات المكتوبة",
+                    description: "ملفات ومواد دراسية"
+                },
+                {
+                    icon: "fa-headphones",
+                    title: "الدروس الصوتية",
+                    description: "تعلم أثناء التنقل"
+                }
+            ]
+        },
+
+        virtualLab: {
+            title: "المختبر الافتراضي",
+            description: "تدريب عملي تفاعلي في بيئة افتراضية",
+            items: [
+                {
+                    icon: "fa-flask",
+                    title: "Clinical Chemistry",
+                    description: "تجارب الكيمياء السريرية"
+                },
+                {
+                    icon: "fa-microscope",
+                    title: "Microbiology",
+                    description: "التجارب الميكروبية"
+                },
+                {
+                    icon: "fa-dna",
+                    title: "Molecular Laboratory",
+                    description: "التجارب الجزيئية"
+                },
+                {
+                    icon: "fa-vials",
+                    title: "Specimen Processing",
+                    description: "تحضير العينات"
+                }
+            ]
+        },
+
+        microscope: {
+            title: "المجهر الافتراضي",
+            description: "استكشف العينات والصور المجهرية",
+            items: [
+                {
+                    icon: "fa-droplet",
+                    title: "Blood Cells",
+                    description: "خلايا الدم الطبيعية وغير الطبيعية"
+                },
+                {
+                    icon: "fa-bacteria",
+                    title: "Microorganisms",
+                    description: "البكتيريا والفطريات"
+                },
+                {
+                    icon: "fa-bug",
+                    title: "Parasites",
+                    description: "الطفيليات"
+                },
+                {
+                    icon: "fa-microscope",
+                    title: "Histology",
+                    description: "الأنسجة والخلايا"
+                }
+            ]
+        },
+
+        devices: {
+            title: "محاكاة الأجهزة",
+            description: "التعرف على الأجهزة الطبية المختبرية",
+            items: [
+                {
+                    icon: "fa-microscope",
+                    title: "Microscope",
+                    description: "المجهر"
+                },
+                {
+                    icon: "fa-vial",
+                    title: "Chemistry Analyzer",
+                    description: "جهاز الكيمياء"
+                },
+                {
+                    icon: "fa-heart-pulse",
+                    title: "Hematology Analyzer",
+                    description: "جهاز الدم"
+                },
+                {
+                    icon: "fa-dna",
+                    title: "PCR",
+                    description: "أجهزة الفحوص الجزيئية"
+                }
+            ]
+        },
+
+        clinical: {
+            title: "الحالات السريرية",
+            description: "تعلم من الحالات الطبية والتحاليل",
+            items: [
+                {
+                    icon: "fa-heart",
+                    title: "Cardiovascular Cases",
+                    description: "حالات القلب"
+                },
+                {
+                    icon: "fa-kidneys",
+                    title: "Renal Cases",
+                    description: "حالات الكلى"
+                },
+                {
+                    icon: "fa-droplet",
+                    title: "Hematological Cases",
+                    description: "حالات الدم"
+                }
+            ]
+        },
+
+        exams: {
+            title: "الاختبارات والتقييم",
+            description: "اختبر معلوماتك وقيم مستواك",
+            items: [
+                {
+                    icon: "fa-clipboard-list",
+                    title: "اختبارات قصيرة",
+                    description: "اختبارات سريعة"
+                },
+                {
+                    icon: "fa-file-circle-check",
+                    title: "اختبارات شاملة",
+                    description: "اختبارات متعددة المواضيع"
+                },
+                {
+                    icon: "fa-chart-line",
+                    title: "نتائج الاختبارات",
+                    description: "متابعة تقدمك"
+                }
+            ]
+        },
+
+        certificates: {
+            title: "الشهادات والإنجازات",
+            description: "إنجازاتك العلمية وشهادات إكمال الدورات",
+            items: [
+                {
+                    icon: "fa-award",
+                    title: "شهادات إكمال",
+                    description: "شهادات الدورات التعليمية"
+                },
+                {
+                    icon: "fa-medal",
+                    title: "الإنجازات",
+                    description: "المستويات والإنجازات"
+                }
+            ]
+        },
+
+        library: {
+            title: "المكتبات العلمية",
+            description: "مكتبة متكاملة للمعلومات المختبرية",
+            items: [
+                {
+                    icon: "fa-vials",
+                    title: "مكتبة التحاليل",
+                    description: "التحاليل المختبرية"
+                },
+                {
+                    icon: "fa-disease",
+                    title: "مكتبة الأمراض",
+                    description: "الأمراض والاضطرابات"
+                },
+                {
+                    icon: "fa-book",
+                    title: "المصطلحات الطبية",
+                    description: "قاموس طبي"
+                }
+            ]
+        },
+
+        favorites: {
+            title: "المفضلة",
+            description: "المواد التي قمت بحفظها",
+            items: [
+                {
+                    icon: "fa-star",
+                    title: "المواد المحفوظة",
+                    description: "ستظهر هنا المواد التي تضيفها للمفضلة"
+                }
+            ]
+        },
+
+        notes: {
+            title: "الملاحظات",
+            description: "ملاحظاتك الدراسية",
+            items: [
+                {
+                    icon: "fa-pen",
+                    title: "ملاحظاتي",
+                    description: "يمكن إضافة الملاحظات لاحقاً"
+                }
+            ]
+        },
+
+        settings: {
+            title: "الإعدادات",
+            description: "إعدادات حسابك والمنصة",
+            items: [
+                {
+                    icon: "fa-user",
+                    title: "حساب الطالب",
+                    description: "بيانات الحساب"
+                },
+                {
+                    icon: "fa-palette",
+                    title: "المظهر",
+                    description: "إعدادات المظهر"
+                },
+                {
+                    icon: "fa-language",
+                    title: "اللغة",
+                    description: "إعدادات اللغة"
+                }
+            ]
+        }
+
+    };
+
+
+    /* =========================================
+       NAVIGATION
+    ========================================= */
+
+    function navigateToSection(sectionName) {
+
+        const data = sectionData[sectionName];
+
+        if (!data) return;
+
+        homeSection.classList.remove("active");
+        homeSection.classList.add("hidden");
+
+        otherSection.classList.remove("hidden");
+        otherSection.classList.add("active");
+
+        sectionTitle.textContent = data.title;
+        sectionDescription.textContent = data.description;
+
+        renderSectionContent(data.items);
+
+        document.querySelectorAll(".menu-item").forEach(item => {
+
+            item.classList.remove("active");
+
+            if (item.dataset.section === sectionName) {
+
+                item.classList.add("active");
 
             }
 
         });
 
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
 
-        if (resultsCount === 0) {
+    }
 
-            showToast("لم يتم العثور على نتائج");
+
+    function goHome() {
+
+        otherSection.classList.remove("active");
+        otherSection.classList.add("hidden");
+
+        homeSection.classList.remove("hidden");
+        homeSection.classList.add("active");
+
+        document.querySelectorAll(".menu-item").forEach(item => {
+
+            item.classList.remove("active");
+
+            if (item.dataset.section === "home") {
+
+                item.classList.add("active");
+
+            }
+
+        });
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    /* =========================================
+       RENDER SECTION
+    ========================================= */
+
+    function renderSectionContent(items) {
+
+        sectionContent.innerHTML = "";
+
+        if (!items || items.length === 0) {
+
+            sectionContent.innerHTML = `
+                <div class="empty-section">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    <h3>القسم قيد التطوير</h3>
+
+                    <p>
+                        سيتم إضافة المحتوى التفاعلي لهذا القسم قريباً.
+                    </p>
+
+                </div>
+            `;
+
+            return;
+
+        }
+
+        items.forEach(item => {
+
+            let title;
+            let description;
+            let icon;
+
+            if (typeof item === "string") {
+
+                title = item;
+                description = "استكشف المحتوى التعليمي لهذا التخصص";
+                icon = "fa-microscope";
+
+            } else {
+
+                title = item.title;
+                description = item.description;
+                icon = item.icon || "fa-book";
+
+            }
+
+            const card = document.createElement("button");
+
+            card.className = "section-content-card";
+
+            card.innerHTML = `
+                <div class="section-content-icon">
+
+                    <i class="fa-solid ${icon}"></i>
+
+                </div>
+
+                <div class="section-content-info">
+
+                    <h3>${title}</h3>
+
+                    <p>${description}</p>
+
+                </div>
+
+                <i class="fa-solid fa-arrow-left section-arrow"></i>
+            `;
+
+            card.addEventListener("click", () => {
+
+                showModal(`
+                    <div class="modal-icon">
+                        <i class="fa-solid ${icon}"></i>
+                    </div>
+
+                    <h2>${title}</h2>
+
+                    <p>${description}</p>
+
+                    <p>
+                        هذا المحتوى سيتم تطويره وإضافة
+                        التفاصيل التفاعلية إليه لاحقاً.
+                    </p>
+
+                    <button class="modal-primary" id="modalOkay">
+                        إغلاق
+                    </button>
+                `);
+
+            });
+
+            sectionContent.appendChild(card);
+
+        });
+
+    }
+
+
+    /* =========================================
+       MENU CLICK
+    ========================================= */
+
+    document.querySelectorAll("[data-section]").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const sectionName = button.dataset.section;
+
+            if (sectionName === "home") {
+
+                goHome();
+
+            } else {
+
+                navigateToSection(sectionName);
+
+            }
+
+        });
+
+    });
+
+
+    /* =========================================
+       BACK HOME
+    ========================================= */
+
+    backHomeButton.addEventListener("click", goHome);
+
+
+    /* =========================================
+       SPECIALTY CARDS
+    ========================================= */
+
+    document.querySelectorAll("[data-specialty]").forEach(card => {
+
+        card.addEventListener("click", () => {
+
+            const specialty = card.dataset.specialty;
+
+            showModal(`
+                <div class="modal-icon">
+                    <i class="fa-solid fa-microscope"></i>
+                </div>
+
+                <h2>${specialty}</h2>
+
+                <p>
+                    سيتم فتح المحتوى الخاص بتخصص ${specialty}
+                    عند تطوير هذا القسم.
+                </p>
+
+                <button class="modal-primary" id="modalOkay">
+                    إغلاق
+                </button>
+            `);
+
+        });
+
+    });
+
+
+    /* =========================================
+       MODAL
+    ========================================= */
+
+    function showModal(content) {
+
+        modalContent.innerHTML = content;
+
+        modalOverlay.classList.remove("hidden");
+
+        const okayButton = document.getElementById("modalOkay");
+
+        if (okayButton) {
+
+            okayButton.addEventListener("click", closeModal);
+
+        }
+
+    }
+
+
+    function closeModal() {
+
+        modalOverlay.classList.add("hidden");
+
+    }
+
+
+    modalClose.addEventListener("click", closeModal);
+
+
+    modalOverlay.addEventListener("click", event => {
+
+        if (event.target === modalOverlay) {
+
+            closeModal();
 
         }
 
     });
 
 
-    /* =====================================
+    /* =========================================
        THEME
-    ===================================== */
+    ========================================= */
 
-    const savedTheme = localStorage.getItem("medlab-theme");
+    const themeButton = document.getElementById("themeButton");
 
-    if (savedTheme === "light") {
+    themeButton.addEventListener("click", () => {
 
-        document.body.classList.add("light-mode");
-        themeBtn.textContent = "☀";
+        document.body.classList.toggle("light-theme");
 
-    }
+        const icon = themeButton.querySelector("i");
 
+        if (document.body.classList.contains("light-theme")) {
 
-    themeBtn.addEventListener("click", function () {
-
-        document.body.classList.toggle("light-mode");
-
-        const isLight =
-            document.body.classList.contains("light-mode");
-
-        if (isLight) {
-
-            themeBtn.textContent = "☀";
-            localStorage.setItem("medlab-theme", "light");
-            showToast("تم تفعيل الوضع النهاري");
+            icon.className = "fa-solid fa-sun";
 
         } else {
 
-            themeBtn.textContent = "☾";
-            localStorage.setItem("medlab-theme", "dark");
-            showToast("تم تفعيل الوضع الليلي");
+            icon.className = "fa-solid fa-moon";
 
         }
 
     });
 
 
-    /* =====================================
-       LANGUAGE BUTTON
-    ===================================== */
+    /* =========================================
+       SEARCH
+    ========================================= */
 
-    languageBtn.addEventListener("click", function () {
+    const globalSearch = document.getElementById("globalSearch");
 
-        showToast(
-            "سيتم إضافة واجهة اللغة الإنجليزية في المرحلة القادمة"
-        );
+    globalSearch.addEventListener("input", () => {
+
+        const value = globalSearch.value.trim().toLowerCase();
+
+        if (!value) return;
+
+        document.querySelectorAll(".specialty-card").forEach(card => {
+
+            const specialty = card.dataset.specialty.toLowerCase();
+
+            card.style.display = specialty.includes(value)
+                ? ""
+                : "none";
+
+        });
 
     });
 
 
-    /* =====================================
+    /* =========================================
        NOTIFICATIONS
-    ===================================== */
+    ========================================= */
 
-    notificationBtn.addEventListener("click", function () {
+    document.getElementById("notificationButton").addEventListener("click", () => {
 
-        showToast(
-            "لديك 3 إشعارات: دروس جديدة، اختبار، وتحديث للمكتبة"
-        );
+        showModal(`
+            <div class="modal-icon">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+
+            <h2>الإشعارات</h2>
+
+            <div class="notification-list">
+
+                <div class="notification-item">
+                    <i class="fa-solid fa-book"></i>
+                    <span>تم إضافة محتوى تعليمي جديد</span>
+                </div>
+
+                <div class="notification-item">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <span>اختبار جديد متاح</span>
+                </div>
+
+                <div class="notification-item">
+                    <i class="fa-solid fa-award"></i>
+                    <span>تابع مسارك للحصول على شهادة</span>
+                </div>
+
+            </div>
+
+            <button class="modal-primary" id="modalOkay">
+                إغلاق
+            </button>
+        `);
 
     });
 
 
-    /* =====================================
-       FAVORITES
-    ===================================== */
+    /* =========================================
+       PROFILE MENU
+    ========================================= */
 
-    const favoriteButtons =
-        document.querySelectorAll("[data-favorite]");
+    document.getElementById("profileMenuButton").addEventListener("click", () => {
 
-    favoriteButtons.forEach(function (button) {
+        showModal(`
+            <div class="modal-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
 
-        button.addEventListener("click", function () {
+            <h2>حساب الطالب</h2>
 
-            button.classList.toggle("favorite-active");
+            <p>
+                ${profileName.textContent}
+            </p>
 
-            showToast(
-                button.classList.contains("favorite-active")
-                    ? "تمت الإضافة إلى المفضلة"
-                    : "تمت الإزالة من المفضلة"
-            );
+            <button class="modal-primary" id="logoutButton">
+                تسجيل الخروج
+            </button>
+        `);
+
+        const logoutButton = document.getElementById("logoutButton");
+
+        logoutButton.addEventListener("click", () => {
+
+            closeModal();
+
+            dashboardPage.classList.add("hidden");
+            loginPage.classList.remove("hidden");
+
+            document.body.classList.remove("dashboard-active");
+
+            passwordInput.value = "";
 
         });
 
     });
 
 
-    /* =====================================
-       USER PROFILE
-    ===================================== */
+    /* =========================================
+       LANGUAGE BUTTON
+    ========================================= */
 
-    const profile = document.querySelector(".profile");
+    document.getElementById("languageButton").addEventListener("click", () => {
 
-    profile.addEventListener("click", function () {
+        showModal(`
+            <div class="modal-icon">
+                <i class="fa-solid fa-globe"></i>
+            </div>
 
-        showToast("الملف الشخصي للطالب");
+            <h2>اللغة</h2>
+
+            <p>اللغة العربية هي اللغة الحالية للمنصة.</p>
+
+            <button class="modal-primary" id="modalOkay">
+                إغلاق
+            </button>
+        `);
 
     });
 
-
-    /* =====================================
-       START LEARNING
-    ===================================== */
-
-    const learningButton =
-        document.querySelector('[data-page="learning"]');
-
-    if (learningButton) {
-
-        learningButton.addEventListener("click", function () {
-
-            showToast("مرحباً بك في المسار التعليمي");
-
-        });
-
-    }
-
-
-    /* =====================================
-       SAVE USER NAME
-    ===================================== */
-
-    const studentName =
-        document.getElementById("studentName");
-
-    const savedName =
-        localStorage.getItem("medlab-student-name");
-
-    if (savedName) {
-        studentName.textContent = savedName;
-    }
-
-
-    /* =====================================
-       INITIAL MESSAGE
-    ===================================== */
-
-    console.log(
-        "MEDLAB ACADEMY Dashboard loaded successfully."
-    );
 
 });
