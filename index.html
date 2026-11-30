@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -11,147 +10,341 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <meta name="theme-color" content="#061b35">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
 
-<div class="app">
+<!-- =========================
+     LOGIN PAGE
+========================= -->
+
+<div id="loginPage" class="login-page">
+
+    <div class="login-background"></div>
+    <div class="login-background-overlay"></div>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <!-- BRAND -->
+            <div class="login-brand">
+
+                <div class="brand-logo">
+                    <i class="fa-solid fa-flask"></i>
+                    <span class="logo-dna">DNA</span>
+                </div>
+
+                <h1>
+                    MEDLAB <span>ACADEMY</span>
+                </h1>
+
+                <h2>الأكاديمية الطبية المختبرية</h2>
+
+                <div class="brand-line">
+                    <span></span>
+                </div>
+
+                <p class="brand-subtitle">
+                    Medical Laboratory Learning Platform
+                </p>
+
+            </div>
+
+            <!-- LOGIN -->
+            <div class="login-heading">
+
+                <h3>
+                    <i class="fa-solid fa-user-circle"></i>
+                    تسجيل الدخول
+                </h3>
+
+                <p>أدخل بيانات حسابك للوصول إلى المنصة</p>
+
+            </div>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+
+                    <i class="fa-solid fa-user input-icon"></i>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="اسم الطالب"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <div class="input-group password-group">
+
+                    <i class="fa-solid fa-lock input-icon"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="رمز الدخول (كلمة المرور)"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="password-toggle"
+                        aria-label="إظهار كلمة المرور"
+                    >
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+
+                </div>
+
+                <div class="login-options">
+
+                    <label class="remember-option">
+
+                        <input type="checkbox" id="rememberMe" checked>
+
+                        <span>تذكرني</span>
+
+                    </label>
+
+                    <button type="button" id="forgotPassword" class="forgot-button">
+                        نسيت رمز الدخول؟
+                    </button>
+
+                </div>
+
+                <button type="submit" class="login-button">
+
+                    <span>دخول إلى المنصة</span>
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </button>
+
+            </form>
+
+            <div class="login-divider">
+                <span>لا تمتلك حساباً؟</span>
+            </div>
+
+            <button id="createAccount" class="create-account-button">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                <span>إنشاء حساب جديد</span>
+
+            </button>
+
+            <!-- FEATURES -->
+            <div class="login-features">
+
+                <div class="login-feature">
+                    <i class="fa-solid fa-award"></i>
+                    <span>شهادات<br>معتمدة</span>
+                </div>
+
+                <div class="login-feature">
+                    <i class="fa-solid fa-desktop"></i>
+                    <span>مختبر<br>افتراضي</span>
+                </div>
+
+                <div class="login-feature">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>محتوى علمي<br>متكامل</span>
+                </div>
+
+                <div class="login-feature">
+                    <i class="fa-solid fa-cube"></i>
+                    <span>مجسمات<br>ثلاثية الأبعاد</span>
+                </div>
+
+                <div class="login-feature">
+                    <i class="fa-solid fa-play-circle"></i>
+                    <span>دروس<br>تفاعلية</span>
+                </div>
+
+            </div>
+
+            <div id="loginMessage" class="login-message"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =========================
+     MAIN DASHBOARD
+========================= -->
+
+<div id="dashboardPage" class="dashboard-page hidden">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
+    <aside id="sidebar" class="sidebar">
 
-        <div class="brand">
-            <div class="brand-icon">⚗</div>
+        <div class="sidebar-brand">
 
-            <div class="brand-text">
-                <h2>MEDLAB <span>ACADEMY</span></h2>
-                <p>الأكاديمية الطبية المختبرية</p>
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-flask"></i>
             </div>
+
+            <div class="sidebar-brand-text">
+
+                <h2>MEDLAB</h2>
+                <h3>ACADEMY</h3>
+
+                <small>الأكاديمية الطبية المختبرية</small>
+
+            </div>
+
         </div>
 
         <div class="sidebar-menu">
 
-            <button class="menu-item active" data-page="home">
-                <span class="menu-icon">⌂</span>
+            <button class="menu-item active" data-section="home">
+                <i class="fa-solid fa-house"></i>
                 <span>الصفحة الرئيسية</span>
             </button>
 
-            <button class="menu-item" data-page="learning">
-                <span class="menu-icon">🎓</span>
+            <button class="menu-item" data-section="learning">
+                <i class="fa-solid fa-graduation-cap"></i>
                 <span>المسار التعليمي</span>
             </button>
 
-            <button class="menu-item" data-page="specialties">
-                <span class="menu-icon">🧪</span>
+            <button class="menu-item" data-section="specialties">
+                <i class="fa-solid fa-vials"></i>
                 <span>التخصصات المختبرية</span>
             </button>
 
-            <button class="menu-item" data-page="lectures">
-                <span class="menu-icon">▶</span>
+            <button class="menu-item" data-section="lessons">
+                <i class="fa-solid fa-video"></i>
                 <span>الدروس والمحاضرات</span>
             </button>
 
-            <button class="menu-item" data-page="virtual-lab">
-                <span class="menu-icon">⚗</span>
+            <button class="menu-item" data-section="virtualLab">
+                <i class="fa-solid fa-flask"></i>
                 <span>المختبر الافتراضي</span>
             </button>
 
-            <button class="menu-item" data-page="microscope">
-                <span class="menu-icon">🔬</span>
+            <button class="menu-item" data-section="microscope">
+                <i class="fa-solid fa-microscope"></i>
                 <span>المجهر الافتراضي</span>
             </button>
 
-            <button class="menu-item" data-page="simulation">
-                <span class="menu-icon">🖥</span>
+            <button class="menu-item" data-section="devices">
+                <i class="fa-solid fa-laptop-medical"></i>
                 <span>محاكاة الأجهزة</span>
             </button>
 
-            <button class="menu-item" data-page="clinical">
-                <span class="menu-icon">🩺</span>
+            <button class="menu-item" data-section="clinical">
+                <i class="fa-solid fa-stethoscope"></i>
                 <span>الحالات السريرية</span>
             </button>
 
-            <button class="menu-item" data-page="exams">
-                <span class="menu-icon">📋</span>
+            <button class="menu-item" data-section="exams">
+                <i class="fa-solid fa-clipboard-list"></i>
                 <span>الاختبارات والتقييم</span>
             </button>
 
-            <button class="menu-item" data-page="certificates">
-                <span class="menu-icon">🏅</span>
+            <button class="menu-item" data-section="certificates">
+                <i class="fa-solid fa-award"></i>
                 <span>الشهادات والإنجازات</span>
             </button>
 
-            <button class="menu-item" data-page="library">
-                <span class="menu-icon">📚</span>
-                <span>المكتبة العلمية</span>
+            <button class="menu-item" data-section="library">
+                <i class="fa-solid fa-book-open"></i>
+                <span>المكتبات العلمية</span>
             </button>
 
-            <button class="menu-item" data-page="favorites">
-                <span class="menu-icon">☆</span>
+            <button class="menu-item" data-section="favorites">
+                <i class="fa-solid fa-star"></i>
                 <span>المفضلة</span>
             </button>
 
-            <button class="menu-item" data-page="notes">
-                <span class="menu-icon">📝</span>
-                <span>ملاحظاتي</span>
+            <button class="menu-item" data-section="notes">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span>الملاحظات</span>
             </button>
 
-            <button class="menu-item" data-page="settings">
-                <span class="menu-icon">⚙</span>
+            <button class="menu-item" data-section="settings">
+                <i class="fa-solid fa-gear"></i>
                 <span>الإعدادات</span>
             </button>
 
         </div>
 
         <div class="sidebar-footer">
-            <div class="footer-logo">MEDLAB ACADEMY</div>
-            <p>LEARN • EXPLORE • SIMULATE</p>
+
+            <div class="sidebar-footer-icon">
+                <i class="fa-solid fa-dna"></i>
+            </div>
+
+            <p>LEARN · EXPLORE · SIMULATE</p>
+
         </div>
 
     </aside>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- MAIN AREA -->
     <main class="main-content">
 
-        <!-- TOPBAR -->
+        <!-- TOP BAR -->
         <header class="topbar">
 
-            <button class="menu-toggle" id="menuToggle">☰</button>
+            <button id="sidebarToggle" class="icon-button">
+                <i class="fa-solid fa-bars"></i>
+            </button>
 
             <div class="search-box">
-                <span>⌕</span>
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
                 <input
                     type="search"
                     id="globalSearch"
-                    placeholder="ابحث عن درس، تحليل، مرض، جهاز..."
+                    placeholder="ابحث عن درس، تحليل، تخصص، مرض أو جهاز..."
                 >
+
             </div>
 
             <div class="topbar-actions">
 
-                <button class="top-action" id="languageBtn">
-                    🌐 العربية
+                <button id="languageButton" class="topbar-button">
+                    العربية
+                    <i class="fa-solid fa-globe"></i>
                 </button>
 
-                <button class="top-action" id="themeBtn">
-                    ☾
+                <button id="themeButton" class="icon-button">
+                    <i class="fa-solid fa-moon"></i>
                 </button>
 
-                <button class="notification-btn" id="notificationBtn">
-                    🔔
+                <button id="notificationButton" class="icon-button notification-button">
+                    <i class="fa-solid fa-bell"></i>
                     <span class="notification-dot">3</span>
                 </button>
 
-                <div class="profile">
+                <div class="profile-button">
 
-                    <div class="profile-info">
-                        <strong id="studentName">ياسين عبدالكريم</strong>
-                        <small>طالب ماجستير</small>
+                    <div class="profile-text">
+                        <strong id="profileName">طالب الأكاديمية</strong>
+                        <small>طالب مختبرات طبية</small>
                     </div>
 
-                    <div class="profile-avatar">👨‍⚕️</div>
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <button id="profileMenuButton" class="profile-menu-button">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
 
                 </div>
 
@@ -160,42 +353,52 @@
         </header>
 
 
-        <!-- PAGE CONTENT -->
-        <section class="page-content" id="pageContent">
+        <!-- HOME SECTION -->
+        <section id="homeSection" class="dashboard-section active">
 
             <!-- HERO -->
-            <section class="hero">
+            <section class="hero-section">
 
                 <div class="hero-content">
 
                     <div class="hero-brand">
 
-                        <div class="hero-logo">⚗</div>
+                        <div class="hero-logo">
+                            <i class="fa-solid fa-flask"></i>
+                        </div>
 
                         <div>
-                            <h1>MEDLAB <span>ACADEMY</span></h1>
+
+                            <h1>
+                                MEDLAB <span>ACADEMY</span>
+                            </h1>
+
                             <h2>الأكاديمية الطبية المختبرية</h2>
+
                         </div>
 
                     </div>
 
                     <p class="hero-description">
                         منصة تعليمية وتدريبية تفاعلية متكاملة
+                        <br>
                         في علوم المختبرات الطبية
                     </p>
 
-                    <div class="hero-en">
-                        LEARN • EXPLORE • SIMULATE • DIAGNOSE
+                    <div class="hero-english">
+                        LEARN · EXPLORE · SIMULATE · DIAGNOSE
                     </div>
 
                     <div class="hero-buttons">
 
-                        <button class="btn-primary" data-page="learning">
-                            ابدأ رحلتك التعليمية 🚀
+                        <button class="hero-primary-button" data-section="learning">
+                            ابدأ رحلتك التعليمية
+                            <i class="fa-solid fa-rocket"></i>
                         </button>
 
-                        <button class="btn-secondary" data-page="virtual-lab">
-                            دخول المختبر الافتراضي ⚗
+                        <button class="hero-secondary-button" data-section="virtualLab">
+                            دخول المختبر الافتراضي
+                            <i class="fa-solid fa-flask"></i>
                         </button>
 
                     </div>
@@ -208,209 +411,250 @@
             <!-- QUICK ACCESS -->
             <section class="quick-access">
 
-                <button class="quick-card" data-page="certificates">
-                    <span class="quick-icon">🏅</span>
-                    <strong>الشهادات</strong>
+                <button class="quick-card" data-section="certificates">
+                    <i class="fa-solid fa-award"></i>
+                    <span>الشهادات</span>
                 </button>
 
-                <button class="quick-card" data-page="exams">
-                    <span class="quick-icon">📋</span>
-                    <strong>الاختبارات</strong>
+                <button class="quick-card" data-section="exams">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <span>الاختبارات</span>
                 </button>
 
-                <button class="quick-card" data-page="microscope">
-                    <span class="quick-icon">🔬</span>
-                    <strong>المجهر الافتراضي</strong>
+                <button class="quick-card" data-section="microscope">
+                    <i class="fa-solid fa-microscope"></i>
+                    <span>المجهر الافتراضي</span>
                 </button>
 
-                <button class="quick-card" data-page="simulation">
-                    <span class="quick-icon">🖥</span>
-                    <strong>محاكاة الأجهزة</strong>
+                <button class="quick-card" data-section="devices">
+                    <i class="fa-solid fa-laptop-medical"></i>
+                    <span>محاكاة الأجهزة</span>
                 </button>
 
-                <button class="quick-card" data-page="virtual-lab">
-                    <span class="quick-icon">⚗️</span>
-                    <strong>تدريب عملي</strong>
+                <button class="quick-card" data-section="virtualLab">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>تدريب عملي</span>
                 </button>
 
-                <button class="quick-card" data-page="learning">
-                    <span class="quick-icon">🎓</span>
-                    <strong>تعلم نظري</strong>
+                <button class="quick-card" data-section="learning">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>تعلم نظري</span>
                 </button>
 
-                <button class="quick-card" data-page="library">
-                    <span class="quick-icon">📖</span>
-                    <strong>المكتبة العلمية</strong>
+                <button class="quick-card" data-section="library">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>المكتبة العلمية</span>
                 </button>
 
             </section>
 
 
-            <!-- DASHBOARD GRID -->
+            <!-- CONTENT GRID -->
             <div class="dashboard-grid">
 
                 <!-- STUDENT PROGRESS -->
-                <section class="progress-panel">
+                <aside class="student-progress-card">
 
-                    <div class="section-title">
+                    <div class="progress-card-heading">
                         <h3>لوحة تقدم الطالب</h3>
-                        <span>📊</span>
+                        <i class="fa-solid fa-chart-line"></i>
                     </div>
 
                     <div class="progress-circle">
-                        <div class="progress-inner">
+
+                        <div class="progress-circle-inner">
+
                             <strong>78%</strong>
+
                             <span>نسبة الإنجاز</span>
+
                         </div>
+
                     </div>
 
-                    <div class="progress-stats">
+                    <div class="progress-stat">
+                        <span>124</span>
+                        <small>الدروس المكتملة</small>
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
 
-                        <div class="stat-row">
-                            <span>الدروس المكتملة</span>
-                            <strong>124</strong>
-                        </div>
+                    <div class="progress-stat">
+                        <span>18</span>
+                        <small>الاختبارات</small>
+                        <i class="fa-solid fa-check-square"></i>
+                    </div>
 
-                        <div class="stat-row">
-                            <span>الاختبارات</span>
-                            <strong>18</strong>
-                        </div>
+                    <div class="progress-stat">
+                        <span>27</span>
+                        <small>المحاكاة العملية</small>
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
 
-                        <div class="stat-row">
-                            <span>المحاكاة العملية</span>
-                            <strong>27</strong>
-                        </div>
-
-                        <div class="stat-row">
-                            <span>النقاط XP</span>
-                            <strong>3,450</strong>
-                        </div>
-
+                    <div class="progress-stat">
+                        <span>3,450</span>
+                        <small>النقاط (XP)</small>
+                        <i class="fa-solid fa-star"></i>
                     </div>
 
                     <div class="student-level">
-                        <span>🏆</span>
-                        <div>
-                            <strong>المستوى الحالي</strong>
-                            <small>مستوى متقدم</small>
-                        </div>
+
+                        <span>المستوى الحالي</span>
+
+                        <strong>
+                            <i class="fa-solid fa-medal"></i>
+                            مستوى متقدم
+                        </strong>
+
                     </div>
 
-                </section>
+                </aside>
 
 
                 <!-- SPECIALTIES -->
-                <section class="section-panel specialties-panel">
+                <section class="content-panel specialties-panel">
 
-                    <div class="section-header">
+                    <div class="section-heading">
 
-                        <div>
-                            <h3>التخصصات الطبية المختبرية</h3>
-                            <p>استكشف جميع التخصصات العلمية</p>
-                        </div>
+                        <h2>
+                            <i class="fa-solid fa-vial"></i>
+                            التخصصات الطبية المختبرية
+                        </h2>
 
-                        <button class="view-all" data-page="specialties">
-                            عرض الكل ←
+                        <button class="view-all-button" data-section="specialties">
+                            عرض الكل
+                            <i class="fa-solid fa-arrow-left"></i>
                         </button>
 
                     </div>
 
-                    <div class="specialty-grid">
+                    <div class="specialties-grid">
 
-                        <button class="specialty-card" data-specialty="hematology">
-                            <div class="specialty-visual hematology">🩸</div>
-                            <strong>Hematology</strong>
-                            <small>علم الدم</small>
+                        <button class="specialty-card" data-specialty="Hematology">
+
+                            <img src="assets/specialties/hematology.jpg" alt="Hematology">
+
+                            <span>Hematology</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="chemistry">
-                            <div class="specialty-visual chemistry">🧪</div>
-                            <strong>Clinical Chemistry</strong>
-                            <small>الكيمياء السريرية</small>
+                        <button class="specialty-card" data-specialty="Clinical Chemistry">
+
+                            <img src="assets/specialties/chemistry.jpg" alt="Clinical Chemistry">
+
+                            <span>Clinical Chemistry</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="microbiology">
-                            <div class="specialty-visual microbiology">🦠</div>
-                            <strong>Microbiology</strong>
-                            <small>الأحياء المجهرية</small>
+                        <button class="specialty-card" data-specialty="Microbiology">
+
+                            <img src="assets/specialties/microbiology.jpg" alt="Microbiology">
+
+                            <span>Microbiology</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="immunology">
-                            <div class="specialty-visual immunology">🧬</div>
-                            <strong>Immunology</strong>
-                            <small>المناعة</small>
+                        <button class="specialty-card" data-specialty="Immunology">
+
+                            <img src="assets/specialties/immunology.jpg" alt="Immunology">
+
+                            <span>Immunology</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="molecular">
-                            <div class="specialty-visual molecular">🧬</div>
-                            <strong>Molecular Biology</strong>
-                            <small>الأحياء الجزيئية</small>
+                        <button class="specialty-card" data-specialty="Molecular Biology">
+
+                            <img src="assets/specialties/molecular.jpg" alt="Molecular Biology">
+
+                            <span>Molecular Biology</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="microscopy">
-                            <div class="specialty-visual microscopy">🔬</div>
-                            <strong>Clinical Microscopy</strong>
-                            <small>الفحص المجهري</small>
+                        <button class="specialty-card" data-specialty="Clinical Microscopy">
+
+                            <img src="assets/specialties/microscopy.jpg" alt="Clinical Microscopy">
+
+                            <span>Clinical Microscopy</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="bloodbank">
-                            <div class="specialty-visual bloodbank">🩸</div>
-                            <strong>Blood Bank</strong>
-                            <small>مصرف الدم</small>
+                        <button class="specialty-card" data-specialty="Blood Bank">
+
+                            <img src="assets/specialties/bloodbank.jpg" alt="Blood Bank">
+
+                            <span>Blood Bank</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="histopathology">
-                            <div class="specialty-visual histopathology">🧫</div>
-                            <strong>Histopathology</strong>
-                            <small>علم الأنسجة</small>
+                        <button class="specialty-card" data-specialty="Histopathology">
+
+                            <img src="assets/specialties/histopathology.jpg" alt="Histopathology">
+
+                            <span>Histopathology</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="parasitology">
-                            <div class="specialty-visual parasitology">🪱</div>
-                            <strong>Parasitology</strong>
-                            <small>الطفيليات</small>
+                        <button class="specialty-card" data-specialty="Parasitology">
+
+                            <img src="assets/specialties/parasitology.jpg" alt="Parasitology">
+
+                            <span>Parasitology</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="coagulation">
-                            <div class="specialty-visual coagulation">🧪</div>
-                            <strong>Coagulation</strong>
-                            <small>التخثر</small>
+                        <button class="specialty-card" data-specialty="Coagulation">
+
+                            <img src="assets/specialties/coagulation.jpg" alt="Coagulation">
+
+                            <span>Coagulation</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="virology">
-                            <div class="specialty-visual virology">🦠</div>
-                            <strong>Virology</strong>
-                            <small>الفيروسات</small>
+                        <button class="specialty-card" data-specialty="Virology">
+
+                            <img src="assets/specialties/virology.jpg" alt="Virology">
+
+                            <span>Virology</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="bacteriology">
-                            <div class="specialty-visual bacteriology">🔬</div>
-                            <strong>Bacteriology</strong>
-                            <small>البكتيريا</small>
+                        <button class="specialty-card" data-specialty="Bacteriology">
+
+                            <img src="assets/specialties/bacteriology.jpg" alt="Bacteriology">
+
+                            <span>Bacteriology</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="genetics">
-                            <div class="specialty-visual genetics">🧬</div>
-                            <strong>Genetics</strong>
-                            <small>الوراثة</small>
+                        <button class="specialty-card" data-specialty="Genetics">
+
+                            <img src="assets/specialties/genetics.jpg" alt="Genetics">
+
+                            <span>Genetics</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="mycology">
-                            <div class="specialty-visual mycology">🍄</div>
-                            <strong>Mycology</strong>
-                            <small>الفطريات</small>
+                        <button class="specialty-card" data-specialty="Mycology">
+
+                            <img src="assets/specialties/mycology.jpg" alt="Mycology">
+
+                            <span>Mycology</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="quality">
-                            <div class="specialty-visual quality">📊</div>
-                            <strong>Quality Control</strong>
-                            <small>ضبط الجودة</small>
+                        <button class="specialty-card" data-specialty="Quality Control">
+
+                            <img src="assets/specialties/quality.jpg" alt="Quality Control">
+
+                            <span>Quality Control</span>
+
                         </button>
 
-                        <button class="specialty-card" data-specialty="management">
-                            <div class="specialty-visual management">🏥</div>
-                            <strong>Lab Management</strong>
-                            <small>إدارة المختبر</small>
+                        <button class="specialty-card" data-specialty="Lab Management">
+
+                            <img src="assets/specialties/management.jpg" alt="Lab Management">
+
+                            <span>Lab Management</span>
+
                         </button>
 
                     </div>
@@ -421,49 +665,47 @@
 
 
             <!-- LIBRARY -->
-            <section class="section-panel library-panel">
+            <section class="content-panel library-panel">
 
-                <div class="section-header">
-                    <div>
-                        <h3>المكتبات العلمية 📚</h3>
-                        <p>مصادر تعليمية منظمة حسب المجال</p>
-                    </div>
+                <div class="section-heading">
 
-                    <button class="view-all" data-page="library">
-                        عرض الكل ←
-                    </button>
+                    <h2>
+                        <i class="fa-solid fa-book"></i>
+                        المكتبات العلمية
+                    </h2>
+
                 </div>
 
                 <div class="library-grid">
 
-                    <button class="library-card" data-library="analyses">
-                        <div class="library-image">🧪</div>
-                        <strong>مكتبة التحاليل</strong>
+                    <button class="library-card" data-section="library">
+                        <img src="assets/library/analyses.jpg" alt="مكتبة التحاليل">
+                        <span>مكتبة التحاليل</span>
                     </button>
 
-                    <button class="library-card" data-library="diseases">
-                        <div class="library-image">🫀</div>
-                        <strong>مكتبة الأمراض</strong>
+                    <button class="library-card" data-section="library">
+                        <img src="assets/library/diseases.jpg" alt="مكتبة الأمراض">
+                        <span>مكتبة الأمراض</span>
                     </button>
 
-                    <button class="library-card" data-library="images">
-                        <div class="library-image">🔬</div>
-                        <strong>المجهر والصور</strong>
+                    <button class="library-card" data-section="microscope">
+                        <img src="assets/library/microscopy.jpg" alt="المجهر والصور">
+                        <span>المجهر والصور</span>
                     </button>
 
-                    <button class="library-card" data-library="devices">
-                        <div class="library-image">🖥️</div>
-                        <strong>مكتبة الأجهزة</strong>
+                    <button class="library-card" data-section="devices">
+                        <img src="assets/library/devices.jpg" alt="مكتبة الأجهزة">
+                        <span>مكتبة الأجهزة</span>
                     </button>
 
-                    <button class="library-card" data-library="clinical">
-                        <div class="library-image">🩺</div>
-                        <strong>الحالات السريرية</strong>
+                    <button class="library-card" data-section="clinical">
+                        <img src="assets/library/clinical.jpg" alt="الحالات السريرية">
+                        <span>الحالات السريرية</span>
                     </button>
 
-                    <button class="library-card" data-library="terms">
-                        <div class="library-image">📘</div>
-                        <strong>المصطلحات الطبية</strong>
+                    <button class="library-card" data-section="library">
+                        <img src="assets/library/terms.jpg" alt="المصطلحات الطبية">
+                        <span>المصطلحات الطبية</span>
                     </button>
 
                 </div>
@@ -472,55 +714,85 @@
 
 
             <!-- INTERACTIVE LEARNING -->
-            <section class="section-panel interactive-panel">
+            <section class="content-panel interactive-panel">
 
-                <div class="section-header">
+                <div class="section-heading">
 
-                    <div>
-                        <h3>التعلم التفاعلي 💻</h3>
-                        <p>تعلم من خلال التجربة والمحاكاة</p>
-                    </div>
+                    <h2>
+                        <i class="fa-solid fa-desktop"></i>
+                        التعلم التفاعلي
+                    </h2>
 
                 </div>
 
                 <div class="interactive-grid">
 
-                    <button class="interactive-card" data-page="exams">
-                        <div class="interactive-image exam">📝</div>
-                        <strong>الاختبارات والشهادات</strong>
+                    <button class="interactive-card" data-section="exams">
+
+                        <img src="assets/interactive/exams.jpg" alt="الاختبارات والشهادات">
+
+                        <span>الاختبارات والشهادات</span>
+
                     </button>
 
-                    <button class="interactive-card" data-page="microscope">
-                        <div class="interactive-image microscope">🔬</div>
-                        <strong>المجهر الافتراضي</strong>
+                    <button class="interactive-card" data-section="microscope">
+
+                        <img src="assets/interactive/microscope.jpg" alt="المجهر الافتراضي">
+
+                        <span>المجهر الافتراضي</span>
+
                     </button>
 
-                    <button class="interactive-card" data-page="simulation">
-                        <div class="interactive-image device">🖥️</div>
-                        <strong>محاكاة الأجهزة</strong>
+                    <button class="interactive-card" data-section="devices">
+
+                        <img src="assets/interactive/devices.jpg" alt="محاكاة الأجهزة">
+
+                        <span>محاكاة الأجهزة</span>
+
                     </button>
 
-                    <button class="interactive-card" data-page="clinical">
-                        <div class="interactive-image clinical">🩺</div>
-                        <strong>الحالات السريرية</strong>
+                    <button class="interactive-card" data-section="clinical">
+
+                        <img src="assets/interactive/clinical.jpg" alt="الحالات السريرية">
+
+                        <span>الحالات السريرية</span>
+
                     </button>
 
-                    <button class="interactive-card" data-page="virtual-lab">
-                        <div class="interactive-image lab">⚗️</div>
-                        <strong>المختبر الافتراضي</strong>
+                    <button class="interactive-card" data-section="virtualLab">
+
+                        <img src="assets/interactive/virtual-lab.jpg" alt="المختبر الافتراضي">
+
+                        <span>المختبر الافتراضي</span>
+
                     </button>
 
                 </div>
 
             </section>
 
+        </section>
 
-            <!-- FOOTER -->
-            <footer class="main-footer">
-                <div>MEDLAB ACADEMY</div>
-                <p>Medical Laboratory Learning Platform</p>
-                <small>© 2026 MEDLAB ACADEMY — جميع الحقوق محفوظة</small>
-            </footer>
+
+        <!-- OTHER SECTIONS -->
+        <section id="otherSection" class="dashboard-section hidden">
+
+            <div class="section-page-header">
+
+                <button id="backHomeButton" class="back-home-button">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    العودة للرئيسية
+                </button>
+
+                <h1 id="sectionTitle">القسم</h1>
+
+                <p id="sectionDescription">
+                    محتوى القسم التعليمي
+                </p>
+
+            </div>
+
+            <div id="sectionContent" class="section-content-grid"></div>
 
         </section>
 
@@ -529,8 +801,21 @@
 </div>
 
 
-<!-- MESSAGE -->
-<div class="toast" id="toast"></div>
+<!-- MODAL -->
+<div id="modalOverlay" class="modal-overlay hidden">
+
+    <div class="modal-card">
+
+        <button id="modalClose" class="modal-close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div id="modalContent"></div>
+
+    </div>
+
+</div>
+
 
 <script src="script.js"></script>
 
