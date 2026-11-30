@@ -921,3 +921,101 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 });
+/* ===============================
+   SIDEBAR MOBILE FIX
+================================ */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector(".sidebar, #sidebar, .side-menu");
+  const menuBtn = document.querySelector(
+    "#menuToggle, #menu-btn, .menu-toggle, .hamburger"
+  );
+  const overlay = document.querySelector(
+    "#sidebarOverlay, .sidebar-overlay, .menu-overlay"
+  );
+
+  if (!sidebar) {
+    console.warn("Sidebar element not found");
+    return;
+  }
+
+  function openMenu() {
+    sidebar.classList.add("active", "open");
+    document.body.classList.add("menu-open");
+
+    if (overlay) {
+      overlay.classList.add("active");
+    }
+  }
+
+  function closeMenu() {
+    sidebar.classList.remove("active", "open");
+    document.body.classList.remove("menu-open");
+
+    if (overlay) {
+      overlay.classList.remove("active");
+    }
+  }
+
+  function toggleMenu() {
+    const isOpen =
+      sidebar.classList.contains("active") ||
+      sidebar.classList.contains("open");
+
+    isOpen ? closeMenu() : openMenu();
+  }
+
+  if (menuBtn) {
+    menuBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      toggleMenu();
+    });
+  }
+
+  if (overlay) {
+    overlay.addEventListener("click", closeMenu);
+  }
+
+  /* Close when clicking outside the sidebar */
+  document.addEventListener("click", (event) => {
+    const isMobile = window.innerWidth <= 768;
+
+    if (!isMobile) return;
+
+    if (
+      sidebar.classList.contains("active") ||
+      sidebar.classList.contains("open")
+    ) {
+      if (
+        !sidebar.contains(event.target) &&
+        !menuBtn?.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    }
+  });
+
+  /* Close after selecting a navigation item */
+  sidebar.querySelectorAll("a, button, .nav-item").forEach((item) => {
+    item.addEventListener("click", () => {
+      if (window.innerWidth <= 768) {
+        closeMenu();
+      }
+    });
+  });
+
+  /* Close on ESC */
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+
+  /* Reset menu state when changing screen size */
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 768) {
+      closeMenu();
+    }
+  });
+});
